@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shanu Singh — AI Business Consultant & Program Leader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #06090f;
+      --surface: #0d1219;
+      --accent: #00e5ff;
+      --accent2: #7b61ff;
+      --gold: #f0c060;
+      --text: #e8edf5;
+      --muted: #6b7a92;
+      --border: rgba(255,255,255,0.08);
+      --glass: rgba(255,255,255,0.03);
+      --radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 24px;
+      backdrop-filter: blur(16px);
+      background: rgba(6,9,15,0.85);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+      display: flex;
+      align-items: center;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-logo {
+      font-family: 'Fira Code', monospace;
+      font-size: 15px;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .logo-bracket { color: var(--muted); }
+    .logo-dot { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+      margin-left: auto;
+    }
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--text); background: var(--glass); }
+    .nav-cta {
+      margin-left: 8px;
+      padding: 8px 20px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #000;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+    .hamburger { display: none; }
+
+    /* ── GLOBAL ── */
+    .section { padding: 100px 24px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(12px);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-tag {
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .section-title { font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -0.02em; }
+    .section-sub { color: var(--muted); margin-top: 12px; font-size: 15px; }
+    .inline-link { color: var(--accent); text-decoration: none; }
+    .chip {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--muted);
+    }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .chip-blue { border-color: rgba(37,99,235,0.4); color: #60a5fa; }
+    .chip-green { border-color: rgba(16,185,129,0.4); color: #34d399; }
+    .chip-amber { border-color: rgba(245,158,11,0.4); color: #fbbf24; }
+    .chip-purple { border-color: rgba(139,92,246,0.4); color: #a78bfa; }
+    .chip-sky { border-color: rgba(14,165,233,0.4); color: #38bdf8; }
+    .chip-red { border-color: rgba(239,68,68,0.4); color: #f87171; }
+    .chip-cyan { border-color: rgba(0,229,255,0.4); color: var(--accent); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #000; }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); background: transparent; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-ghost { color: var(--muted); background: transparent; }
+    .btn-ghost:hover { color: var(--text); }
+    .btn-sm { padding: 8px 16px; font-size: 12px; }
+    .btn-full { width: 100%; justify-content: center; }
+
+    /* fade-up animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.65s ease forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation-delay: var(--delay, 0s); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob-1 { width: 500px; height: 500px; background: rgba(0,229,255,0.07); top: -100px; left: -100px; }
+    .blob-2 { width: 400px; height: 400px; background: rgba(123,97,255,0.08); bottom: -80px; right: -80px; }
+    .blob-3 { width: 300px; height: 300px; background: rgba(240,192,96,0.04); top: 40%; left: 40%; }
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.2);
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+    }
+    .badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .hero-title {
+      font-size: clamp(38px, 5.5vw, 68px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .hero-roles {
+      font-size: clamp(16px, 2.2vw, 22px);
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 20px;
+      min-height: 32px;
+    }
+    .role-typed { color: var(--gold); font-weight: 600; }
+    .cursor-blink { animation: blink 1s step-end infinite; color: var(--accent); }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+    .hero-desc strong { color: var(--text); }
+    .hero-stats {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 36px;
+      padding: 20px 24px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: fit-content;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 28px; font-weight: 800; color: var(--accent); }
+    .stat span { font-size: 18px; font-weight: 700; color: var(--accent); }
+    .stat p { font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; }
+    .stat-divider { width: 1px; height: 40px; background: var(--border); }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* hero right side */
+    .hero-image {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .animation-container {
+      width: 340px;
+      height: 340px;
+      background: rgba(13,18,25,0.9);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      position: relative;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 0 80px rgba(0,229,255,0.06), inset 0 0 40px rgba(0,229,255,0.02);
+    }
+    .code-animation { font-family: 'Fira Code', monospace; font-size: 12.5px; line-height: 1.75; }
+    .code-line { opacity: 0; animation: lineIn 0.4s ease forwards; }
+    .line-1{animation-delay:.3s} .line-2{animation-delay:.5s} .line-3{animation-delay:.7s}
+    .line-4{animation-delay:.85s} .line-5{animation-delay:1s} .line-6{animation-delay:1.2s}
+    .line-7{animation-delay:1.4s} .line-8{animation-delay:1.6s} .line-9{animation-delay:1.8s}
+    @keyframes lineIn { to { opacity:1; } }
+    .code-keyword { color: #c792ea; }
+    .code-module { color: #82aaff; }
+    .code-var { color: #eeffff; }
+    .code-comment { color: #546e7a; font-style: italic; }
+    .code-func { color: #82aaff; }
+    .code-string { color: #c3e88d; }
+    .code-print { color: #ffcb6b; }
+    .float-element {
+      position: absolute;
+      width: 44px; height: 44px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      animation: floatAnim 4s ease-in-out infinite;
+    }
+    .float-el-1 { top: -20px; left: -20px; color: #82aaff; animation-delay:0s; }
+    .float-el-2 { top: -20px; right: -20px; color: #c792ea; animation-delay:.8s; }
+    .float-el-3 { bottom: -20px; left: -20px; color: #ffcb6b; animation-delay:1.6s; }
+    .float-el-4 { bottom: -20px; right: -20px; color: var(--accent); animation-delay:2.4s; }
+    @keyframes floatAnim {
+      0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)}
+    }
+    .float-badge {
+      position: absolute;
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      background: rgba(13,18,25,0.85);
+      white-space: nowrap;
+      animation: floatAnim 5s ease-in-out infinite;
+    }
+    .badge-ml { top: 10px; right: -60px; color: var(--accent); animation-delay:0.5s; }
+    .badge-az { bottom: 80px; right: -80px; color: #82aaff; animation-delay:1.5s; }
+    .badge-bi { bottom: 10px; left: -50px; color: #fbbf24; animation-delay:2s; }
+    .image-glow {
+      position: absolute;
+      width: 340px; height: 340px;
+      background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-scroll-indicator {
+      position: absolute;
+      bottom: 30px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--muted); font-size: 11px; letter-spacing: 0.1em;
+      z-index: 1;
+    }
+    .scroll-mouse {
+      width: 22px; height: 34px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      display: flex; justify-content: center; padding-top: 5px;
+    }
+    .scroll-wheel {
+      width: 3px; height: 8px;
+      background: var(--accent);
+      border-radius: 2px;
+      animation: scrollDown 2s ease infinite;
+    }
+    @keyframes scrollDown { 0%{transform:translateY(0);opacity:1} 100%{transform:translateY(10px);opacity:0} }
+
+    /* ── ABOUT ── */
+    .about-section { background: var(--surface); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .about-card { padding: 28px; }
+    .about-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(0,229,255,0.1), rgba(123,97,255,0.1));
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .about-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .about-card p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+    .tag-chip {
+      display: inline-block; font-size: 11px;
+      background: rgba(0,229,255,0.08); color: var(--accent);
+      border: 1px solid rgba(0,229,255,0.2);
+      padding: 3px 10px; border-radius: 20px; margin-top: 4px;
+    }
+    .detail-list { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+    .detail-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+    .detail-row i { color: var(--accent); width: 14px; }
+    .detail-row a { color: var(--accent); text-decoration: none; }
+    .highlight-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+    .highlight-list li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+    .highlight-list li i { color: var(--accent); font-size: 12px; }
+
+    /* ── SKILLS ── */
+    .skills-section { }
+    .skills-top { margin-bottom: 40px; }
+    .skill-bar-group { display: flex; flex-direction: column; gap: 16px; }
+    .skill-bar-item {}
+    .sb-header { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+    .sb-pct { color: var(--accent); }
+    .sb-track { height: 6px; background: var(--glass); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .sb-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent2)); width: 0; transition: width 1.2s ease; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .skill-cat-card { padding: 24px; }
+    .scc-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--ic) 15%, transparent);
+      border: 1px solid color-mix(in srgb, var(--ic) 30%, transparent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; color: var(--ic);
+      margin-bottom: 14px;
+    }
+    .skill-cat-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+
+    /* ── PROJECTS ── */
+    .projects-section { background: var(--surface); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .project-card { display: flex; flex-direction: column; overflow: hidden; }
+    .pc-banner {
+      padding: 20px 24px;
+      background: color-mix(in srgb, var(--pc-color) 10%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--pc-color) 20%, transparent);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .pc-icon { font-size: 24px; color: var(--pc-color); }
+    .pc-badge { font-size: 11px; font-weight: 600; color: var(--pc-color); background: color-mix(in srgb, var(--pc-color) 12%, transparent); padding: 4px 10px; border-radius: 20px; }
+    .pc-body { padding: 24px; flex: 1; }
+    .pc-num { font-family: 'Fira Code', monospace; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+    .pc-body h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .pc-body p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+    .pc-highlights { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+    .pc-highlights span { font-size: 11px; color: var(--text); display: flex; align-items: center; gap: 4px; }
+    .pc-highlights i { color: var(--accent); font-size: 10px; }
+    .pc-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; gap: 10px; }
+    .github-cta { text-align: center; margin-top: 48px; }
+    .github-cta p { color: var(--muted); margin-bottom: 16px; }
+
+    /* ── CERTIFICATIONS ── */
+    .certs-section {}
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .cert-card {
+      display: flex; align-items: center; gap: 16px;
+      padding: 20px 24px;
+      transition: border-color 0.2s;
+    }
+    .cert-card:hover { border-color: var(--accent); }
+    .cert-logo-wrap {
+      width: 48px; height: 48px; min-width: 48px;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--cl) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--cl) 25%, transparent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: var(--cl);
+    }
+    .cert-info { flex: 1; }
+    .cert-issuer { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .cert-info h4 { font-size: 14px; font-weight: 600; margin: 4px 0; }
+    .cert-verified { font-size: 11px; color: #34d399; display: flex; align-items: center; gap: 4px; }
+    .cert-arrow { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .cert-arrow:hover { color: var(--accent); }
+
+    /* ── EXPERIENCE / TIMELINE ── */
+    .exp-section { background: var(--surface); }
+    .timeline { display: flex; flex-direction: column; gap: 24px; max-width: 800px; margin: 0 auto; }
+    .tl-item { display: grid; grid-template-columns: 140px 1fr; gap: 24px; align-items: start; }
+    .tl-left { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; padding-top: 24px; }
+    .tl-date { font-size: 11px; color: var(--muted); text-align: right; font-family: 'Fira Code', monospace; }
+    .tl-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--bg);
+    }
+    .tl-dot.active { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 10px rgba(0,229,255,0.4); }
+    .tl-dot.edu { border-color: var(--gold); background: var(--gold); }
+    .tl-card { padding: 24px; }
+    .tl-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .tl-header h3 { font-size: 16px; font-weight: 700; }
+    .tl-company { font-size: 13px; color: var(--accent); font-weight: 500; }
+    .tl-badge { font-size: 11px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; font-weight: 600; }
+    .active-badge { background: rgba(0,229,255,0.08); color: var(--accent); border: 1px solid rgba(0,229,255,0.2); }
+    .done-badge { background: rgba(52,211,153,0.08); color: #34d399; border: 1px solid rgba(52,211,153,0.2); }
+    .edu-badge { background: rgba(240,192,96,0.08); color: var(--gold); border: 1px solid rgba(240,192,96,0.2); }
+    .tl-card p { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+
+    /* ── CONTACT ── */
+    .contact-section {}
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .contact-info h3 { font-size: clamp(20px, 3vw, 28px); font-weight: 800; margin-bottom: 14px; line-height: 1.3; }
+    .contact-info > p { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    .contact-links { display: flex; flex-direction: column; gap: 12px; }
+    .contact-link-card {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+    .contact-link-card:hover { border-color: var(--accent); }
+    .clc-icon {
+      width: 40px; height: 40px; min-width: 40px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--ci) 12%, transparent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; color: var(--ci);
+    }
+    .contact-link-card span { font-size: 11px; color: var(--muted); display: block; }
+    .contact-link-card strong { font-size: 13px; font-weight: 600; }
+    .contact-form { padding: 32px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .form-group input, .form-group textarea {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      resize: none;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); }
+    .form-success { display: none; text-align: center; padding: 14px; color: #34d399; font-size: 14px; margin-top: 12px; }
+    .form-success i { margin-right: 6px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      background: var(--surface);
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-brand { font-family: 'Fira Code', monospace; font-size: 14px; color: var(--accent); }
+    .footer-copy { font-size: 12px; color: var(--muted); }
+    .footer-socials { display: flex; gap: 16px; }
+    .footer-socials a { color: var(--muted); font-size: 16px; text-decoration: none; transition: color 0.2s; }
+    .footer-socials a:hover { color: var(--accent); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-container { grid-template-columns: 1fr; }
+      .hero-image { display: none; }
+      .contact-layout { grid-template-columns: 1fr; }
+      .tl-item { grid-template-columns: 1fr; }
+      .tl-left { flex-direction: row; align-items: center; }
+      .nav-links, .nav-cta { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="logo-bracket">&lt;</span>Shanu<span class="logo-dot">.</span>Singh<span class="logo-bracket">/&gt;</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#certifications" class="nav-link">Certs</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Hire Me</a>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section id="home" class="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="hero-container">
+      <div class="hero-text">
+        <div class="hero-badge fade-up">
+          <span class="badge-dot"></span>
+          Available for Consulting · Bangalore, India
+        </div>
+        <h1 class="hero-title fade-up" style="--delay:.1s">
+          Hi, I'm <span class="gradient-text">Shanu Singh</span>
+        </h1>
+        <div class="hero-roles fade-up" style="--delay:.2s">
+          <span class="role-static">I'm an </span>
+          <span class="role-typed" id="typed-role"></span>
+          <span class="cursor-blink">|</span>
+        </div>
+        <p class="hero-desc fade-up" style="--delay:.3s">
+          <strong>AI Business Consultant & Program Leader</strong> — Translating AI Strategy into Scalable, High-Impact Delivery. Specialising in <strong>Azure OpenAI · MLOps · Agile · Power BI</strong>. I build intelligent systems that transform raw data into actionable business insights.
+        </p>
+        <div class="hero-stats fade-up" style="--delay:.4s">
+          <div class="stat">
+            <span class="stat-num" data-target="15">0</span><span>+</span>
+            <p>AI/ML Programs</p>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num" data-target="50">0</span><span>+</span>
+            <p>Team Members Led</p>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num" data-target="10">0</span><span>+</span>
+            <p>Years Experience</p>
+          </div>
+        </div>
+        <div class="hero-btns fade-up" style="--delay:.5s">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fas fa-rocket"></i> View Projects
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <i class="fas fa-envelope"></i> Contact Me
+          </a>
+          <a href="https://www.linkedin.com/in/shanu-singh" target="_blank" class="btn btn-ghost">
+            <i class="fab fa-linkedin"></i> LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-image fade-up" style="--delay:.35s">
+        <div class="image-glow"></div>
+        <div class="animation-container">
+          <div class="code-animation">
+            <div class="code-line line-1"><span class="code-keyword">from</span> <span class="code-module">azure.ai</span> <span class="code-keyword">import</span> <span class="code-var">OpenAI</span></div>
+            <div class="code-line line-2"><span class="code-keyword">import</span> <span class="code-module">mlflow</span>, <span class="code-module">pandas</span> <span class="code-keyword">as</span> <span class="code-var">pd</span></div>
+            <div class="code-line line-3"><span class="code-keyword">from</span> <span class="code-module">sklearn</span> <span class="code-keyword">import</span> <span class="code-var">pipeline</span></div>
+            <div class="code-line line-4">&nbsp;</div>
+            <div class="code-line line-5"><span class="code-comment"># AI Program Delivery</span></div>
+            <div class="code-line line-6"><span class="code-var">program</span> = <span class="code-module">AIProgram</span>(<span class="code-string">"Enterprise"</span>)</div>
+            <div class="code-line line-7"><span class="code-var">program</span>.<span class="code-func">deploy</span>(<span class="code-var">squads</span>=<span class="code-string">8</span>)</div>
+            <div class="code-line line-8"><span class="code-var">velocity</span> = <span class="code-var">program</span>.<span class="code-func">improve</span>()</div>
+            <div class="code-line line-9"><span class="code-print">print</span>(<span class="code-string">f"Velocity: +30% ✓"</span>)</div>
+          </div>
+          <div class="float-element float-el-1"><i class="fas fa-cloud"></i></div>
+          <div class="float-element float-el-2"><i class="fas fa-brain"></i></div>
+          <div class="float-element float-el-3"><i class="fab fa-python"></i></div>
+          <div class="float-element float-el-4"><i class="fas fa-chart-line"></i></div>
+        </div>
+        <div class="float-badge badge-ml"><i class="fas fa-robot"></i> Azure OpenAI</div>
+        <div class="float-badge badge-az"><i class="fas fa-layer-group"></i> MLOps</div>
+        <div class="float-badge badge-bi"><i class="fas fa-chart-bar"></i> Power BI</div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">01 — About Me</span>
+        <h2 class="section-title">Who I <span class="gradient-text">Am</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card glass-card fade-up">
+          <div class="about-icon"><i class="fas fa-user-astronaut"></i></div>
+          <h3>The Consultant</h3>
+          <p>Senior AI Program Manager & Business Consultant with 10+ years of experience delivering complex AI/ML initiatives, cloud transformation programs, and enterprise-scale data platforms across regulated industries.</p>
+        </div>
+        <div class="about-card glass-card fade-up" style="--delay:.1s">
+          <div class="about-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Education</h3>
+          <p><strong>B.Tech in Information Technology</strong><br/>Jawaharlal Nehru Technological University (JNTU), Hyderabad</p>
+          <p style="margin-top:.8rem">Certifications: CSM · Azure AI Fundamentals (pursuing) · SAFe Agile Program Management</p>
+        </div>
+        <div class="about-card glass-card fade-up" style="--delay:.2s">
+          <div class="about-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <h3>Personal Details</h3>
+          <div class="detail-list">
+            <div class="detail-row"><i class="fas fa-map-pin"></i> Bangalore, India</div>
+            <div class="detail-row"><i class="fas fa-envelope"></i> shanusingh25041993@gmail.com</div>
+            <div class="detail-row"><i class="fas fa-phone"></i> +91 8789744981</div>
+            <div class="detail-row"><i class="fas fa-briefcase"></i> Open to Hybrid Roles</div>
+          </div>
+        </div>
+        <div class="about-card glass-card fade-up" style="--delay:.3s">
+          <div class="about-icon"><i class="fas fa-trophy"></i></div>
+          <h3>Highlights</h3>
+          <ul class="highlight-list">
+            <li><i class="fas fa-check-circle"></i> 15+ AI/ML programs delivered end-to-end</li>
+            <li><i class="fas fa-check-circle"></i> 30% delivery velocity improvement</li>
+            <li><i class="fas fa-check-circle"></i> 50+ cross-functional professionals managed</li>
+            <li><i class="fas fa-check-circle"></i> 40% reduction in reporting overhead</li>
+            <li><i class="fas fa-check-circle"></i> ISO 27001 · GDPR · HIPAA compliant programs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SKILLS ========== -->
+  <section id="skills" class="section skills-section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">02 — Skills</span>
+        <h2 class="section-title">Technical <span class="gradient-text">Arsenal</span></h2>
+      </div>
+      <div class="skills-top fade-up">
+        <div class="skill-bar-group">
+          <div class="skill-bar-item">
+            <div class="sb-header"><span>Azure AI & OpenAI</span><span class="sb-pct">95%</span></div>
+            <div class="sb-track"><div class="sb-fill" data-w="95"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="sb-header"><span>MLOps & ML Lifecycle</span><span class="sb-pct">90%</span></div>
+            <div class="sb-track"><div class="sb-fill" data-w="90"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="sb-header"><span>Agile / SAFe Program Management</span><span class="sb-pct">95%</span></div>
+            <div class="sb-track"><div class="sb-fill" data-w="95"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="sb-header"><span>Power BI & Data Platforms</span><span class="sb-pct">88%</span></div>
+            <div class="sb-track"><div class="sb-fill" data-w="88"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="sb-header"><span>Cloud (Azure / AWS / GCP)</span><span class="sb-pct">85%</span></div>
+            <div class="sb-track"><div class="sb-fill" data-w="85"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="sb-header"><span>Generative AI Programs</span><span class="sb-pct">80%</span></div>
+            <div class="sb-track"><div class="sb-fill" data-w="80"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-cat-card glass-card fade-up">
+          <div class="scc-icon" style="--ic:#00a4ef"><i class="fab fa-microsoft"></i></div>
+          <h4>Azure AI</h4>
+          <div class="chip-group">
+            <span class="chip chip-sky">Azure ML</span><span class="chip chip-sky">Azure OpenAI</span><span class="chip chip-sky">Cognitive Services</span><span class="chip chip-sky">AI Search</span>
+          </div>
+        </div>
+        <div class="skill-cat-card glass-card fade-up" style="--delay:.08s">
+          <div class="scc-icon" style="--ic:#8b5cf6"><i class="fas fa-brain"></i></div>
+          <h4>ML & GenAI</h4>
+          <div class="chip-group">
+            <span class="chip chip-purple">TensorFlow</span><span class="chip chip-purple">PyTorch</span><span class="chip chip-purple">Scikit-learn</span><span class="chip chip-purple">MLflow</span>
+          </div>
+        </div>
+        <div class="skill-cat-card glass-card fade-up" style="--delay:.16s">
+          <div class="scc-icon" style="--ic:#f59e0b"><i class="fas fa-chart-bar"></i></div>
+          <h4>Data & BI</h4>
+          <div class="chip-group">
+            <span class="chip chip-amber">Power BI</span><span class="chip chip-amber">Tableau</span><span class="chip chip-amber">Snowflake</span><span class="chip chip-amber">Azure Synapse</span>
+          </div>
+        </div>
+        <div class="skill-cat-card glass-card fade-up" style="--delay:.24s">
+          <div class="scc-icon" style="--ic:#10b981"><i class="fas fa-infinity"></i></div>
+          <h4>MLOps & DevOps</h4>
+          <div class="chip-group">
+            <span class="chip chip-green">Kubernetes</span><span class="chip chip-green">Docker</span><span class="chip chip-green">Jenkins</span><span class="chip chip-green">Azure DevOps</span>
+          </div>
+        </div>
+        <div class="skill-cat-card glass-card fade-up" style="--delay:.32s">
+          <div class="scc-icon" style="--ic:#2563eb"><i class="fas fa-code"></i></div>
+          <h4>Programming</h4>
+          <div class="chip-group">
+            <span class="chip chip-blue">Python</span><span class="chip chip-blue">SQL</span><span class="chip chip-blue">Java</span><span class="chip chip-blue">PL/SQL</span>
+          </div>
+        </div>
+        <div class="skill-cat-card glass-card fade-up" style="--delay:.40s">
+          <div class="scc-icon" style="--ic:#00e5ff"><i class="fas fa-project-diagram"></i></div>
+          <h4>Governance & PM</h4>
+          <div class="chip-group">
+            <span class="chip chip-cyan">Jira</span><span class="chip chip-cyan">Confluence</span><span class="chip chip-cyan">SAFe</span><span class="chip chip-cyan">ISO 27001</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section id="projects" class="section projects-section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">03 — Programs</span>
+        <h2 class="section-title">Featured <span class="gradient-text">Work</span></h2>
+        <p class="section-sub">Key AI programs and initiatives delivered at enterprise scale</p>
+      </div>
+      <div class="projects-grid">
+
+        <div class="project-card glass-card fade-up">
+          <div class="pc-banner" style="--pc-color:#00e5ff">
+            <i class="fas fa-robot pc-icon"></i>
+            <span class="pc-badge">Azure OpenAI · LLM</span>
+          </div>
+          <div class="pc-body">
+            <div class="pc-num">01</div>
+            <h3>Enterprise LLM Integration Program</h3>
+            <p>Led end-to-end delivery of LLM and Generative AI proof-of-concepts across enterprise business units, focusing on responsible AI implementation and Azure OpenAI integration with production-grade MLOps pipelines.</p>
+            <div class="pc-highlights">
+              <span><i class="fas fa-check"></i> Azure OpenAI</span>
+              <span><i class="fas fa-check"></i> Responsible AI</span>
+              <span><i class="fas fa-check"></i> Production deployed</span>
+            </div>
+            <div class="chip-group">
+              <span class="chip chip-cyan">Azure OpenAI</span>
+              <span class="chip chip-cyan">MLflow</span>
+              <span class="chip chip-cyan">AKS</span>
+              <span class="chip chip-cyan">Power BI</span>
+            </div>
+          </div>
+          <div class="pc-footer">
+            <a href="#contact" class="btn btn-sm btn-primary"><i class="fas fa-envelope"></i> Enquire</a>
+          </div>
+        </div>
+
+        <div class="project-card glass-card fade-up" style="--delay:.1s">
+          <div class="pc-banner" style="--pc-color:#7b61ff">
+            <i class="fas fa-tachometer-alt pc-icon"></i>
+            <span class="pc-badge">MLOps · Governance</span>
+          </div>
+          <div class="pc-body">
+            <div class="pc-num">02</div>
+            <h3>ML Lifecycle & Governance Platform</h3>
+            <p>Built automated governance dashboards in Power BI, Jira, and Azure DevOps reducing reporting overhead by <strong>40%</strong>. Implemented MLOps pipelines with automated testing, model versioning, and CI/CD deployment strategies.</p>
+            <div class="pc-highlights">
+              <span><i class="fas fa-check"></i> 40% overhead ↓</span>
+              <span><i class="fas fa-check"></i> Auto model versioning</span>
+              <span><i class="fas fa-check"></i> CI/CD pipelines</span>
+            </div>
+            <div class="chip-group">
+              <span class="chip chip-purple">Azure DevOps</span>
+              <span class="chip chip-purple">Power BI</span>
+              <span class="chip chip-purple">MLflow</span>
+              <span class="chip chip-purple">Jira</span>
+            </div>
+          </div>
+          <div class="pc-footer">
+            <a href="#contact" class="btn btn-sm btn-primary"><i class="fas fa-envelope"></i> Enquire</a>
+          </div>
+        </div>
+
+        <div class="project-card glass-card fade-up" style="--delay:.2s">
+          <div class="pc-banner" style="--pc-color:#f0c060">
+            <i class="fas fa-users-cog pc-icon"></i>
+            <span class="pc-badge">Agile · SAFe · 8 Squads</span>
+          </div>
+          <div class="pc-body">
+            <div class="pc-num">03</div>
+            <h3>Cross-Functional AI Delivery Framework</h3>
+            <p>Managed 8+ cross-functional Agile squads of 50+ professionals spanning data science, ML engineering, platform, QA, and DevOps. Achieved <strong>30% delivery velocity improvement</strong> with under 10% sprint variability.</p>
+            <div class="pc-highlights">
+              <span><i class="fas fa-check"></i> 30% velocity ↑</span>
+              <span><i class="fas fa-check"></i> 50+ team members</span>
+              <span><i class="fas fa-check"></i> &lt;10% variability</span>
+            </div>
+            <div class="chip-group">
+              <span class="chip chip-amber">SAFe</span>
+              <span class="chip chip-amber">Scrum</span>
+              <span class="chip chip-amber">Azure DevOps</span>
+              <span class="chip chip-amber">Jira</span>
+            </div>
+          </div>
+          <div class="pc-footer">
+            <a href="#contact" class="btn btn-sm btn-primary"><i class="fas fa-envelope"></i> Enquire</a>
+          </div>
+        </div>
+
+        <div class="project-card glass-card fade-up" style="--delay:.3s">
+          <div class="pc-banner" style="--pc-color:#10b981">
+            <i class="fas fa-cloud pc-icon"></i>
+            <span class="pc-badge">Cloud · AKS · Security</span>
+          </div>
+          <div class="pc-body">
+            <div class="pc-num">04</div>
+            <h3>Cloud-Native AI Infrastructure</h3>
+            <p>Architected cloud-native AI solutions using Azure Kubernetes Service, Azure Container Registry, VNet and Private Link. Ensured enterprise compliance with ISO 27001, GDPR, and HIPAA across all AI workloads.</p>
+            <div class="pc-highlights">
+              <span><i class="fas fa-check"></i> AKS architecture</span>
+              <span><i class="fas fa-check"></i> ISO 27001 compliant</span>
+              <span><i class="fas fa-check"></i> GDPR · HIPAA</span>
+            </div>
+            <div class="chip-group">
+              <span class="chip chip-green">AKS</span>
+              <span class="chip chip-green">Kubernetes</span>
+              <span class="chip chip-green">Docker</span>
+              <span class="chip chip-green">Azure VNet</span>
+            </div>
+          </div>
+          <div class="pc-footer">
+            <a href="#contact" class="btn btn-sm btn-primary"><i class="fas fa-envelope"></i> Enquire</a>
+          </div>
+        </div>
+
+        <div class="project-card glass-card fade-up" style="--delay:.4s">
+          <div class="pc-banner" style="--pc-color:#0ea5e9">
+            <i class="fas fa-chart-line pc-icon"></i>
+            <span class="pc-badge">Power BI · Analytics</span>
+          </div>
+          <div class="pc-body">
+            <div class="pc-num">05</div>
+            <h3>Enterprise AI Governance Dashboards</h3>
+            <p>Built executive-grade Power BI dashboards for real-time program health, sprint velocity, model performance monitoring, and KPI reporting — reducing manual reporting overhead by 40% across all AI programs.</p>
+            <div class="pc-highlights">
+              <span><i class="fas fa-check"></i> Real-time monitoring</span>
+              <span><i class="fas fa-check"></i> Exec reporting</span>
+              <span><i class="fas fa-check"></i> 40% time saved</span>
+            </div>
+            <div class="chip-group">
+              <span class="chip chip-sky">Power BI</span>
+              <span class="chip chip-sky">Snowflake</span>
+              <span class="chip chip-sky">Azure Synapse</span>
+              <span class="chip chip-sky">DAX</span>
+            </div>
+          </div>
+          <div class="pc-footer">
+            <a href="#contact" class="btn btn-sm btn-primary"><i class="fas fa-envelope"></i> Enquire</a>
+          </div>
+        </div>
+
+        <div class="project-card glass-card fade-up" style="--delay:.5s">
+          <div class="pc-banner" style="--pc-color:#ef4444">
+            <i class="fas fa-shield-alt pc-icon"></i>
+            <span class="pc-badge">API · Microservices</span>
+          </div>
+          <div class="pc-body">
+            <div class="pc-num">06</div>
+            <h3>ML Model Serving API Strategy</h3>
+            <p>Coordinated API strategy for ML model serving including REST API development, microservices architecture with Spring Boot, and secure model endpoints integrated with enterprise identity and access management.</p>
+            <div class="pc-highlights">
+              <span><i class="fas fa-check"></i> REST APIs</span>
+              <span><i class="fas fa-check"></i> Microservices</span>
+              <span><i class="fas fa-check"></i> Secure endpoints</span>
+            </div>
+            <div class="chip-group">
+              <span class="chip chip-red">REST API</span>
+              <span class="chip chip-red">Spring Boot</span>
+              <span class="chip chip-red">Azure Functions</span>
+              <span class="chip chip-red">Key Vault</span>
+            </div>
+          </div>
+          <div class="pc-footer">
+            <a href="#contact" class="btn btn-sm btn-primary"><i class="fas fa-envelope"></i> Enquire</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CERTIFICATIONS ========== -->
+  <section id="certifications" class="section certs-section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">04 — Certifications</span>
+        <h2 class="section-title">Credentials & <span class="gradient-text">Recognition</span></h2>
+      </div>
+      <div class="certs-grid">
+        <div class="cert-card glass-card fade-up">
+          <div class="cert-logo-wrap" style="--cl:#00e5ff">
+            <i class="fas fa-certificate"></i>
+          </div>
+          <div class="cert-info">
+            <span class="cert-issuer">Scrum Alliance</span>
+            <h4>Certified Scrum Master (CSM)</h4>
+            <div class="cert-verified"><i class="fas fa-check-circle"></i> Verified Certificate</div>
+          </div>
+          <a href="#" class="cert-arrow"><i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="cert-card glass-card fade-up" style="--delay:.1s">
+          <div class="cert-logo-wrap" style="--cl:#00a4ef">
+            <i class="fab fa-microsoft"></i>
+          </div>
+          <div class="cert-info">
+            <span class="cert-issuer">Microsoft · Pursuing</span>
+            <h4>Azure AI Fundamentals (AI-900)</h4>
+            <div class="cert-verified"><i class="fas fa-spinner fa-spin"></i> In Progress</div>
+          </div>
+          <a href="#" class="cert-arrow"><i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="cert-card glass-card fade-up" style="--delay:.2s">
+          <div class="cert-logo-wrap" style="--cl:#f0c060">
+            <i class="fas fa-layer-group"></i>
+          </div>
+          <div class="cert-info">
+            <span class="cert-issuer">Scaled Agile</span>
+            <h4>SAFe Agile Program Management</h4>
+            <div class="cert-verified"><i class="fas fa-check-circle"></i> Verified Certificate</div>
+          </div>
+          <a href="#" class="cert-arrow"><i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EXPERIENCE ========== -->
+  <section id="experience" class="section exp-section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">05 — Experience</span>
+        <h2 class="section-title">Where I've <span class="gradient-text">Worked</span></h2>
+      </div>
+      <div class="timeline">
+
+        <div class="tl-item fade-up">
+          <div class="tl-left">
+            <div class="tl-date">Sep 2019 – Present</div>
+            <div class="tl-dot active"></div>
+          </div>
+          <div class="tl-card glass-card">
+            <div class="tl-header">
+              <div>
+                <h3>Senior AI Program Manager</h3>
+                <span class="tl-company">IZMO Ltd · Bangalore, India</span>
+              </div>
+              <span class="tl-badge active-badge">● Active</span>
+            </div>
+            <p>Led 15+ AI/ML initiatives including traditional ML models, LLM integration, and GenAI proof-of-concepts. Managed Azure AI ecosystem programs, delivered end-to-end ML lifecycle, and improved delivery velocity by 30% across 8 cross-functional Agile squads of 50+ professionals.</p>
+            <div class="chip-group">
+              <span class="chip chip-cyan">Azure OpenAI</span>
+              <span class="chip chip-cyan">MLOps</span>
+              <span class="chip chip-cyan">SAFe</span>
+              <span class="chip chip-cyan">Power BI</span>
+              <span class="chip chip-cyan">AKS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item fade-up" style="--delay:.1s">
+          <div class="tl-left">
+            <div class="tl-date">Mar 2019 – Aug 2019</div>
+            <div class="tl-dot"></div>
+          </div>
+          <div class="tl-card glass-card">
+            <div class="tl-header">
+              <div>
+                <h3>Team Lead</h3>
+                <span class="tl-company">Tech Active Solutions · Bangalore, India</span>
+              </div>
+              <span class="tl-badge done-badge">✓ Completed</span>
+            </div>
+            <p>Delivered 5 digital transformation programs with 100% on-time execution. Introduced standardised Agile ceremonies improving cross-functional collaboration by 35%. Implemented quality frameworks reducing production defects by 30%.</p>
+            <div class="chip-group">
+              <span class="chip">Agile</span><span class="chip">Digital Transformation</span><span class="chip">QA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item fade-up" style="--delay:.2s">
+          <div class="tl-left">
+            <div class="tl-date">Dec 2017 – Mar 2019</div>
+            <div class="tl-dot"></div>
+          </div>
+          <div class="tl-card glass-card">
+            <div class="tl-header">
+              <div>
+                <h3>Associate Project Manager</h3>
+                <span class="tl-company">Smart Commerce Solutions · Bangalore, India</span>
+              </div>
+              <span class="tl-badge done-badge">✓ Completed</span>
+            </div>
+            <p>Delivered CRM and mobility programs 15% ahead of schedule. Authored 150+ user stories with emphasis on API contracts and integration patterns. Achieved 98% first-pass UAT quality through robust testing frameworks.</p>
+            <div class="chip-group">
+              <span class="chip">CRM</span><span class="chip">REST APIs</span><span class="chip">Backlog Management</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item fade-up" style="--delay:.3s">
+          <div class="tl-left">
+            <div class="tl-date">Jun 2016 – Sep 2017</div>
+            <div class="tl-dot edu"></div>
+          </div>
+          <div class="tl-card glass-card">
+            <div class="tl-header">
+              <div>
+                <h3>Project Coordinator</h3>
+                <span class="tl-company">Techizas Infotech · Patna, India</span>
+              </div>
+              <span class="tl-badge edu-badge"><i class="fas fa-star"></i> Foundation</span>
+            </div>
+            <p>Managed 4 concurrent projects, reducing system downtime by 20% through proactive risk management. Developed structured project governance including project plans, risk registers, and executive dashboards.</p>
+            <div class="chip-group">
+              <span class="chip">Project Governance</span><span class="chip">Risk Management</span><span class="chip">SQL</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-tag">06 — Contact</span>
+        <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
+        <p class="section-sub">Open to consulting engagements, full-time roles, and strategic AI advisory.</p>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-info fade-up">
+          <h3>Got an AI challenge?<br/><span class="gradient-text">Let's solve it together.</span></h3>
+          <p>Whether you need AI program leadership, an MLOps strategy, Power BI dashboards, or cloud transformation advisory — I'd love to hear from you.</p>
+          <div class="contact-links">
+            <a href="mailto:shanusingh25041993@gmail.com" class="contact-link-card glass-card">
+              <div class="clc-icon" style="--ci:#00e5ff"><i class="fas fa-envelope"></i></div>
+              <div><span>Email</span><strong>shanusingh25041993@gmail.com</strong></div>
+            </a>
+            <a href="tel:+918789744981" class="contact-link-card glass-card">
+              <div class="clc-icon" style="--ci:#10b981"><i class="fas fa-phone"></i></div>
+              <div><span>Phone</span><strong>+91 8789744981</strong></div>
+            </a>
+            <a href="https://www.linkedin.com/in/shanu-singh" target="_blank" class="contact-link-card glass-card">
+              <div class="clc-icon" style="--ci:#0077b5"><i class="fab fa-linkedin"></i></div>
+              <div><span>LinkedIn</span><strong>Shanu Singh</strong></div>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form glass-card fade-up" id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="john@company.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="AI Consulting / Program Leadership opportunity" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Tell me about your AI initiative or opportunity..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+          <div class="form-success" id="form-success">
+            <i class="fas fa-check-circle"></i> Message sent! I'll get back to you soon.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner container">
+      <div class="footer-brand">
+        <span class="logo-bracket">&lt;</span>Shanu<span class="logo-dot">.</span>Singh<span class="logo-bracket">/&gt;</span>
+      </div>
+      <p class="footer-copy">© 2026 Shanu Singh · AI Business Consultant & Program Leader · Bangalore, India</p>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/shanu-singh" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:shanusingh25041993@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="tel:+918789744981" aria-label="Phone"><i class="fas fa-phone"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Typed roles
+    const roles = [
+      'AI Business Consultant',
+      'AI Program Manager',
+      'Enterprise AI Delivery Expert',
+      'MLOps Strategist',
+      'Cloud Transformation Leader'
+    ];
+    let ri = 0, ci = 0, deleting = false;
+    const el = document.getElementById('typed-role');
+    function type() {
+      const word = roles[ri];
+      el.textContent = deleting ? word.slice(0, ci--) : word.slice(0, ci++);
+      if (!deleting && ci > word.length) { deleting = true; setTimeout(type, 1800); return; }
+      if (deleting && ci < 0) { deleting = false; ri = (ri + 1) % roles.length; ci = 0; }
+      setTimeout(type, deleting ? 55 : 90);
+    }
+    type();
+
+    // Skill bar animation
+    const fills = document.querySelectorAll('.sb-fill');
+    const barObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.width = e.target.dataset.w + '%';
+          barObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    fills.forEach(f => barObserver.observe(f));
+
+    // Stat counter
+    const stats = document.querySelectorAll('.stat-num');
+    const statObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const target = +e.target.dataset.target;
+          let cur = 0;
+          const step = Math.ceil(target / 40);
+          const interval = setInterval(() => {
+            cur = Math.min(cur + step, target);
+            e.target.textContent = cur;
+            if (cur >= target) clearInterval(interval);
+          }, 40);
+          statObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    stats.forEach(s => statObserver.observe(s));
+
+    // Fade-up on scroll
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const fadeObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.animationPlayState = 'running';
+          fadeObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    fadeEls.forEach(el => {
+      if (!el.closest('.hero')) {
+        el.style.animationPlayState = 'paused';
+        fadeObserver.observe(el);
+      }
+    });
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY + 80;
+      sections.forEach(sec => {
+        if (scrollY >= sec.offsetTop && scrollY < sec.offsetTop + sec.offsetHeight) {
+          document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+          const link = document.querySelector(`.nav-link[href="#${sec.id}"]`);
+          if (link) link.classList.add('active');
+        }
+      });
+    });
+
+    // Form submit
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('form-success').style.display = 'block';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
